@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz cumpleaños Areli</title>
+    <style>
+        :root {
+            --azul-noche: #0c0c0c;
+            --oro: #ffcc33;
+            --azul-bebe-claro: #e0f2fe;
+            --azul-bebe-oscuro: #7dd3fc;
+            --verde-claro: #a7f3d0;
+            --glass: rgba(255, 255, 255, 0.05);
+            /* Nuevo color para el efecto hover */
+            --oro-brillante: #fff38a;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background: #000;
+            cursor: none;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .scenery {
+            width: 100vw; height: 100vh;
+            /* Gradiente de fondo animado sutilmente */
+            background: radial-gradient(circle at 20% 80%, #1a2332 0%, var(--azul-noche) 85%);
+            background-size: 200% 200%;
+            animation: backgroundGradient 15s ease infinite;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes backgroundGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .canvas {
+            width: 95%;
+            max-width: 1200px;
+            height: 85vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- SECCIÓN DE FLORES (MEJORADA Y AMPLIADA) --- */
+        .flower-unit {
+            position: absolute;
+            transform-origin: bottom center;
+            opacity: 0;
+            z-index: 20;
+            animation: growIn 2.5s ease-out forwards;
+            transition: transform 0.5s ease, filter 0.5s ease; /* Transición suave para el hover */
+            cursor: pointer; /* Indica que se puede interactuar */
+        }
+        
+        /* Nuevo efecto Especial: Brillo y reacción al pasar el mouse */
+        .flower-unit:hover {
+            transform: scale(1.05) translateY(-5px) rotate(0deg) !important; /* Se endereza y agranda */
+            filter: drop-shadow(0 0 25px var(--oro-brillante)) brightness(1.1);
+            z-index: 25; /* Pasa al frente */
+        }
+
+        .flower-unit.moving {
+            animation: growIn 2.5s ease-out forwards, sway 4s ease-in-out infinite alternate;
+        }
+
+        .flower-img { 
+            width: 100%; 
+            filter: drop-shadow(0 0 15px rgba(255,204,51,0.25));
+            transition: filter 0.3s ease;
+        }
+
+        @keyframes growIn { 
+            0% { opacity: 0; transform: scale(0.7) translateY(30px) rotate(-5deg); } 
+            100% { opacity: 1; transform: scale(1) translateY(0); } 
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        /* Distribución de las 14 rosas (Nuevas posiciones) */
+        /* Izquierda */
+        .f1 { width: 220px; bottom: 65%; left: -8%; animation-delay: 0.1s; } 
+        .f2 { width: 250px; bottom: 40%; left: 5%; animation-delay: 0.3s; }
+        .f3 { width: 280px; bottom: 15%; left: -5%; animation-delay: 0.5s; } 
+        .f4 { width: 320px; bottom: -5%; left: 10%; animation-delay: 0.7s; } 
+        
+        /* Centro/Abajo */
+        .f5 { width: 260px; bottom: -10%; left: 30%; animation-delay: 0.2s; } 
+        .f6 { width: 240px; bottom: -12%; left: 50%; animation-delay: 0.4s; }  
+        
+        /* Derecha */
+        .f7 { width: 230px; bottom: -5%; right: 5%; animation-delay: 0.6s; }
+        .f8 { width: 210px; bottom: 25%; right: -3%; animation-delay: 0.8s; }
+        .f9 { width: 190px; bottom: 50%; right: 2%; animation-delay: 1.0s; }
+        
+        /* Rosas extra de relleno (Nuevas) */
+        .f10 { width: 180px; bottom: 75%; left: 15%; animation-delay: 1.2s; opacity: 0.8; z-index: 5;}
+        .f11 { width: 150px; bottom: 85%; right: 15%; animation-delay: 1.4s; opacity: 0.7; z-index: 5;}
+        .f12 { width: 200px; bottom: 10%; left: 22%; animation-delay: 1.1s; z-index: 15;}
+        .f13 { width: 190px; bottom: 15%; right: 25%; animation-delay: 1.3s; z-index: 15;}
+        .f14 { width: 220px; bottom: -8%; right: 40%; animation-delay: 0.9s; z-index: 18;}
+
+        /* --- FIN SECCIÓN FLORES --- */
+
+        .ui-content {
+            position: absolute;
+            top: 45%; right: 5%; /* Ajustado ligeramente a la izquierda */
+            transform: translateY(-50%);
+            width: 50%; /* Ajustado para dar espacio a las rosas */
+            text-align: right;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .header-title { 
+            font-size: 2.3rem; 
+            color: var(--oro); 
+            font-weight: 800; 
+            margin-bottom: 15px; 
+            text-shadow: 0 0 10px rgba(255,204,51,0.5);
+        }
+
+        .main-phrase { font-size: 1.25rem; line-height: 1.8; font-style: italic; color: rgba(255,255,255,0.95); }
+        .licenciada-name { font-size: 1.9rem; font-weight: bold; color: var(--oro); display: block; margin-top: 20px; }
+
+        .letter {
+            display: inline-block; opacity: 0; transform: translateY(-80px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1); white-space: pre;
+        }
+        .letter.fallen { opacity: 1 !important; transform: translateY(0) !important; }
+        .letter.glow { 
+            color: #fff; 
+            text-shadow: 0 0 12px var(--verde-claro), 0 0 25px var(--verde-claro); 
+        }
+
+        .player-bar {
+            position: absolute;
+            bottom: 30px; left: 50%;
+            transform: translateX(-50%); /* Centrado horizontalmente */
+            width: 340px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 20px 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            pointer-events: all;
+            z-index: 40;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .instruction { text-align: center; font-size: 0.75rem; color: #fff; margin-bottom: 10px; letter-spacing: 2px; }
+        .progress-bar { width: 100%; height: 4px; background: rgba(255,255,255,0.1); border-radius: 5px; margin-bottom: 15px; overflow: hidden;}
+        .progress-fill { width: 0%; height: 100%; background: #fff; box-shadow: 0 0 10px #fff; transition: width 0.1s linear;}
+        .play-btn { font-size: 3rem; cursor: pointer; color: #fff; text-align: center; display: block; transition: 0.3s; transform-origin: center;}
+        .play-btn:hover { transform: scale(1.1); text-shadow: 0 0 15px #fff; }
+
+        /* Estilos para el rastro del ratón */
+        .star-trail {
+            position: fixed; width: 4px; height: 4px; background: #fff;
+            border-radius: 50%; pointer-events: none; z-index: 8000;
+            box-shadow: 0 0 10px var(--oro); animation: trailFade 1s forwards;
+        }
+        @keyframes trailFade { 
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0) translateY(10px); } 
+        }
+
+        /* Estilos para luciérnagas de fondo */
+        .firefly {
+            position: absolute; background: var(--oro); border-radius: 50%;
+            width: 2px; height: 2px; pointer-events: none;
+            box-shadow: 0 0 5px var(--oro);
+            animation: twinkle var(--t) infinite ease-in-out;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.1; transform: translateY(0); } 50% { opacity: 0.9; transform: translateY(-10px); } }
+
+        /* Estilos para los pétalos que caen */
+        .petal {
+            position: fixed;
+            top: -50px;
+            background: linear-gradient(135deg, var(--azul-bebe-claro), var(--azul-bebe-oscuro)); 
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            pointer-events: none; 
+            z-index: 9999; 
+            box-shadow: 0 0 8px rgba(125, 211, 252, 0.5);
+            animation: fall var(--speed) linear forwards;
+        }
+        @keyframes fall {
+            from { transform: translateY(0vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(115vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Nuevo Efecto Especial: Partículas mágicas al hacer clic */
+        .magic-sparkle {
+            position: absolute;
+            background: var(--oro-brillante);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 35;
+            box-shadow: 0 0 10px var(--oro);
+            animation: sparkleOut 1s ease-out forwards;
+        }
+
+        @keyframes sparkleOut {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+<audio id="musica" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+
+<div class="scenery">
+    <div id="fireflies-bg"></div> 
+    <div class="canvas">
+        <div class="flower-unit f1"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f2"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f3"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f4"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f5"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f6"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f7"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f8"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f9"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f10"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f11"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f12"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f13"><img src="rosa-realista.png" class="flower-img"></div>
+        <div class="flower-unit f14"><img src="rosa-realista.png" class="flower-img"></div>
+
+        <div class="ui-content">
+            <div id="h-title" class="header-title"></div>
+            <div id="m-phrase" class="main-phrase"></div>
+            <div id="n-name" class="licenciada-name"></div>
+        </div>
+
+        <div class="player-bar">
+            <div class="instruction">PRESIONA LA FLOR</div>
+            <div class="progress-bar"><div id="fill" class="progress-fill"></div></div>
+            <div id="play" class="play-btn">✿</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mantengo la lógica original y las variables de texto
+    const audio = document.getElementById('musica');
+    const playBtn = document.getElementById('play');
+    
+    const t1 = "Feliz Cumpleaños Araceli";
+    const t2 = "Deseo que pases un bonito cumpleaños junto a tu familia y las personas que te hacen feliz, eres una persona increíble y muy especial, y quiero que sepas que eres muy importante para mí. Me encanta ver cómo brillas y cumples con cada meta y estoy emocionado de ver qué más viene para ti en tus proyectos.Recuerda que siempre debes mantener tu linda sonrisa y tu confianza en ti misma, porque eres capaz de lograr todo lo que te propongas también sabes que puedes contar conmigo, no te rindas nunca y sigue adelante, porque eres fuerte y valiente, t quiero muchísimo y estoy agradecido de conocerte y pasar bonitos momentos contigo, no sabes cuánto me has ayudado por lo que te estoy agradecido, te extraño pero aún más te quiero mucho Areli ";
+    const t3 = "Con cariño y amor";
+
+    // Función de fragmentación original
+    function fragmentar(texto, div, delay) {
+        texto.split('').forEach((c, i) => {
+            const s = document.createElement('span');
+            s.textContent = c; s.className = 'letter';
+            s.style.transitionDelay = (delay + (i * 0.035)) + 's';
+            div.appendChild(s);
+        });
+    }
+
+    // Ejecuto la fragmentación original
+    fragmentar(t1, document.getElementById('h-title'), 0.5);
+    fragmentar(t2, document.getElementById('m-phrase'), 3);
+    fragmentar(t3, document.getElementById('n-name'), 8.5);
+
+    // Creación de luciérnagas original (aumentado un poco el número)
+    const bg = document.getElementById('fireflies-bg');
+    for(let i=0; i<100; i++) { // Aumentado a 100 para más magia
+        const ff = document.createElement('div');
+        ff.className = 'firefly';
+        ff.style.left = Math.random() * 100 + 'vw';
+        ff.style.top = Math.random() * 100 + 'vh';
+        ff.style.setProperty('--t', (2 + Math.random() * 4) + 's');
+        ff.style.animationDelay = Math.random() * 5 + 's';
+        bg.appendChild(ff);
+    }
+
+    // Rastro del ratón original
+    document.addEventListener('mousemove', (e) => {
+        const trail = document.createElement('div');
+        trail.className = 'star-trail';
+        trail.style.left = e.clientX + 'px'; trail.style.top = e.clientY + 'px';
+        document.body.appendChild(trail);
+        setTimeout(() => trail.remove(), 1000);
+    });
+
+    // Lluvia de pétalos original
+    function lluviaPetalos() {
+        const p = document.createElement('div'); 
+        p.className = 'petal';
+        p.style.left = Math.random() * 100 + 'vw';
+        const w = Math.random() * 10 + 12; 
+        p.style.width = w + 'px'; 
+        p.style.height = (w * 1.8) + 'px';
+        p.style.setProperty('--speed', (5 + Math.random() * 5) + 's');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 10000);
+    }
+
+    // Nuevo Efecto: Explosión de partículas mágicas al hacer clic
+    function crearExplosionMagica(x, y) {
+        for (let i = 0; i < 20; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'magic-sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 6 + 2;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+
+            // Dirección aleatoria para la animación
+            const destinationX = (Math.random() - 0.5) * 300;
+            const destinationY = (Math.random() - 0.5) * 300;
+            sparkle.style.setProperty('--dx', destinationX + 'px');
+            sparkle.style.setProperty('--dy', destinationY + 'px');
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+    }
+
+    // Lógica de reproducción original modificada para incluir efectos
+    let isPlaying = false;
+    playBtn.addEventListener('click', (e) => {
+        
+        // Ejecutar efecto visual de clic independientemente del estado del audio
+        const rect = playBtn.getBoundingClientRect();
+        const clickX = rect.left + rect.width / 2;
+        const clickY = rect.top + rect.height / 2;
+        crearExplosionMagica(clickX, clickY);
+
+        if (audio.paused) {
+            audio.play();
+            playBtn.innerHTML = '💠'; // Mantenido original
+            playBtn.style.color = '#7dd3fc'; // Mantenido original
+
+            // Aplica la clase 'moving' a todas las rosas (las 14)
+            document.querySelectorAll('.flower-unit').forEach(f => f.classList.add('moving'));
+
+            if(!isPlaying) {
+                // Lógica de caída de letras original
+                document.querySelectorAll('.letter').forEach(l => l.classList.add('fallen'));
+                setTimeout(() => {
+                    document.querySelectorAll('.letter').forEach(l => l.classList.add('glow'));
+                    // Inicia lluvia de pétalos original
+                    setInterval(lluviaPetalos, 200); 
+                }, 11500); 
+                isPlaying = true;
+            }
+        } else {
+            audio.pause();
+            playBtn.innerHTML = '✿'; // Mantenido original
+            playBtn.style.color = '#fff'; // Mantenido original
+            // Detiene el movimiento de todas las rosas
+            document.querySelectorAll('.flower-unit').forEach(f => f.classList.remove('moving'));
+        }
+    });
+
+    // Actualización de barra de progreso original
+    audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+            document.getElementById('fill').style.width = (audio.currentTime / audio.duration * 100) + '%';
+        }
+    });
+</script>
+</body>
+</html>
